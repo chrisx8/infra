@@ -1,0 +1,85 @@
+#:schema https://www.schemastore.org/prek.json
+
+[[repos]]
+repo = "builtin"
+hooks = [
+  { id = "check-added-large-files" },
+  { id = "check-case-conflict" },
+  { id = "check-executables-have-shebangs" },
+  { id = "check-json" },
+  { id = "check-merge-conflict" },
+  { id = "check-shebang-scripts-are-executable" },
+  { id = "check-symlinks" },
+  { id = "check-vcs-permalinks" },
+  { id = "check-yaml" },
+  { id = "destroyed-symlinks" },
+  { id = "detect-private-key" },
+  { id = "end-of-file-fixer" },
+  { id = "mixed-line-ending" },
+  { id = "trailing-whitespace" },
+]
+
+[[repos]]
+repo = "https://github.com/jumanjihouse/pre-commit-hooks"
+rev = "3.0.0"
+hooks = [
+  { id = "forbid-binary" },
+  { id = "shellcheck" },
+  {
+    id = "shellcheck",
+    name = "Test activate script with shellcheck",
+    files = "^activate$",
+    types = ["text"],
+  },
+]
+
+[[repos]]
+repo = "https://github.com/Lucas-C/pre-commit-hooks"
+rev = "v1.5.6"
+hooks = [
+  { id = "remove-crlf" },
+  { id = "remove-tabs" },
+]
+
+[[repos]]
+repo = "https://github.com/rhysd/actionlint"
+rev = "v1.7.12"
+hooks = [
+  { id = "actionlint-system" },
+]
+
+[[repos]]
+repo = "https://github.com/tombi-toml/tombi-pre-commit"
+rev = "v1.11.3"
+hooks = [
+  { id = "tombi-lint" },
+  { id = "tombi-format" },
+]
+
+[[repos]]
+repo = "local"
+hooks = [
+  {
+    id = "yamllint",
+    name = "yamllint",
+    language = "script",
+    entry = "/usr/bin/env uv run yamllint",
+    types = ["yaml"],
+  },
+  {
+    id = "ansible-lint",
+    name = "ansible-lint",
+    language = "script",
+    entry = "/usr/bin/env uv run ansible-lint",
+    args = ["--offline", "-v"],
+    pass_filenames = false,
+  },
+  {
+    id = "validate",
+    name = "run validate.yml playbook",
+    language = "script",
+    entry = "/usr/bin/env uv run ansible-playbook",
+    args = ["plays/validate.yml"],
+    pass_filenames = false,
+  },
+]

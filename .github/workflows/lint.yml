@@ -21,6 +21,14 @@ jobs:
           activate-environment: true
           require-checksums: true
           version: latest-known
+      - name: Install actionlint
+        env:
+          ACTIONLINT_VERSION: 1.7.12
+        run: |-
+          actionlint_release="https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}"
+          curl -fsSL "${actionlint_release}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz" \
+            | tar -xz -C "${RUNNER_TEMP}" actionlint
+          echo "${RUNNER_TEMP}" >> "${GITHUB_PATH}"
       - name: Set up Python virtualenv
         run: |
           source ./activate -u

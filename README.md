@@ -9,6 +9,8 @@ This is an Ansible monorepo for my homelab Linux environment.
 Install the following packages:
 
 - Python **3.15**
+- [**actionlint**](https://github.com/rhysd/actionlint)
+- [**direnv**](https://direnv.net)
 - [**prek**](https://github.com/j178/prek)
 - [**uv**](https://github.com/astral-sh/uv)
 
@@ -20,7 +22,14 @@ Install repo dependencies, including Ansible, Ansible collections, `ansible-lint
 source ./activate -u
 ```
 
-After initial setup, simply activate the virtualenv when working in this repo:
+After bootstrapping, set up the [direnv shell hook](https://direnv.net/docs/hook.html) and open a new terminal session
+with the hook enabled. Allow the `.envrc` to automatically activate the virtualenv when entering the repo:
+
+```bash
+direnv allow
+```
+
+To manually activate the virtualenv:
 
 ```bash
 source ./activate
@@ -60,7 +69,7 @@ ansible-playbook plays/<playbook>.yml
 
 ### Lint
 
-Run all pre-commit hooks (hygiene checks, `yamllint`, `ansible-lint`, and inventory validation):
+Run all pre-commit hooks, including workflow and TOML checks, Ansible linting, and inventory validation:
 
 ```bash
 prek run --all-files
@@ -72,7 +81,7 @@ Dependencies are declared in various places:
 
 - Python dependencies are pinned by minor versions, declared in `pyproject.toml`
   - Re-run setup after updating dependency pins
-- Pre-commit hooks are pinned by exact versions, declared in `.pre-commit-config.yaml`
+- Remote pre-commit hooks are pinned by exact versions in `prek.toml`
   - Update by running `prek autoupdate`
 - Ansible collections are pinned by minor versions, declared in `requirements.yml`
   - Re-run setup after updating dependency pins

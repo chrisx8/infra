@@ -11,6 +11,9 @@ source ./activate -u     # bootstrap or update (Python pkgs, Ansible collections
 
 `activate` also exports `ANSIBLE_CONFIG` pointing at this repo's `ansible.cfg`.
 
+After bootstrapping, open a new terminal session with the direnv hook enabled and run `direnv allow` from the repo root.
+Run `direnv allow` again after changes to `.envrc`. direnv sources `./activate` automatically when entering the repo.
+
 `inventory/` is a separate `.gitignore`d repo (`chrisx8/infra-inventory`). Inventory changes go there.
 
 ## Lint and validate
