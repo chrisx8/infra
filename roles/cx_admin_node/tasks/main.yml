@@ -5,16 +5,7 @@
       - ansible_facts.os_family == "RedHat"
       - ansible_facts.distribution != "Fedora"
       - ansible_facts.distribution_major_version|int >= 9
-
-- name: Add 1Password repo
-  ansible.builtin.yum_repository:
-    name: 1password
-    description: 1Password Stable Channel
-    baseurl: https://downloads.1password.com/linux/rpm/stable/$basearch
-    gpgcheck: true
-    gpgkey: https://downloads.1password.com/linux/keys/1password.asc
-    repo_gpgcheck: true
-    state: present
+      - ansible_facts.architecture in ('x86_64', 'aarch64')
 
 - name: Add Kubernetes repo
   ansible.builtin.yum_repository:
@@ -42,7 +33,6 @@
       # AppImage
       - fuse
       # Dev tools
-      - 1password-cli
       - git-core
       - iperf3
       - make
@@ -61,3 +51,32 @@
       - zsh
     update_cache: true
     state: present
+
+- name: Install direnv
+  vars:
+    _direnv_arches:
+      x86_64: amd64
+      aarch64: arm64
+  ansible.builtin.get_url:
+    url:
+      https://github.com/direnv/direnv/releases/latest/download/direnv.linux-{{
+      _direnv_arches[ansible_facts.architecture] }}
+    dest: /usr/local/bin/direnv
+    force: true
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Install Neovim AppImage
+  vars:
+    _neovim_arches:
+      x86_64: x86_64
+      aarch64: arm64
+  ansible.builtin.get_url:
+    url: https://github.com/neovim/neovim/releases/latest/download/nvim-linux-{{
+      _neovim_arches[ansible_facts.architecture] }}.appimage
+    dest: /usr/local/bin/nvim
+    owner: root
+    group: root
+    mode: "0755"
+    force: true
