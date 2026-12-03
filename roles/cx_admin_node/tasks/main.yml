@@ -76,7 +76,7 @@
     url: https://github.com/neovim/neovim/releases/latest/download/nvim-linux-{{
       _neovim_arches[ansible_facts.architecture] }}.appimage
     dest: /usr/local/bin/nvim
+    force: true
     owner: root
     group: root
     mode: "0755"
-    force: true

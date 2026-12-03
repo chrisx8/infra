@@ -3,7 +3,7 @@ collections:
   - name: ansible.posix
     version: ">=2.2.2,<3.0.0"
   - name: community.general
-    version: ">=13.3.0,<14.0.0"
+    version: ">=14.1.0,<15.0.0"
   - name: community.postgresql
     version: ">=5.0.0,<6.0.0"
   - name: containers.podman
