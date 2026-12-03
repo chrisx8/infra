@@ -4,8 +4,6 @@ collections:
     version: ">=2.2.2,<3.0.0"
   - name: community.general
     version: ">=14.1.0,<15.0.0"
-  - name: containers.podman
-    version: ">=1.21.2,<1.22.0"
   - name: fortinet.fortios
     version: ">=2.6.0,<2.7.0"
   - name: kubernetes.core
