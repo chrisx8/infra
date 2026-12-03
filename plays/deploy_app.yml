@@ -1,13 +1,4 @@
 ---
-- name: Deploy container apps
-  hosts: cx_container_app
-  gather_facts: true
-  gather_subset:
-    - "!min"
-    - distribution
-  roles:
-    - cx_container_app
-
 - name: Deploy k8s apps
   hosts: cx_k8s_app
   roles:

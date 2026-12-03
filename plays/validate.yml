@@ -70,23 +70,6 @@
         name: cx_k8s_app
         tasks_from: verify.yml
 
-- name: Validate container apps
-  hosts: cx_container_app
-  connection: local
-  tasks:
-    - name: Determine expected values
-      ansible.builtin.set_fact:
-        _expected_name: "{{ inventory_hostname_short }}.container"
-    - name: Assert inventory hostname and target
-      ansible.builtin.assert:
-        that:
-          - ansible_host != _expected_name
-          - inventory_hostname == _expected_name
-    - name: Verify cx_container_app role inputs
-      ansible.builtin.import_role:
-        name: cx_container_app
-        tasks_from: verify.yml
-
 - name: Validate FortiGate hosts
   hosts: cx_fortigate
   connection: local
