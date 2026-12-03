@@ -42,7 +42,9 @@
       environment:
         PIHOLE_SELINUX: "{{ cx_pihole_allow_selinux | ternary('true', omit) }}"
       ansible.builtin.command:
-        cmd: /tmp/pihole-basic-install.sh --unattended
+        argv:
+          - /tmp/pihole-basic-install.sh
+          - --unattended
   always:
     - name: Delete Pi-hole install script
       ansible.builtin.file:
