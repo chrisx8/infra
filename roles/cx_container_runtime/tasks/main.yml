@@ -37,4 +37,8 @@
         state: present
     - name: Enable linger for user {{ cx_container_runtime_user }}
       changed_when: true
-      ansible.builtin.command: loginctl enable-linger {{ cx_container_runtime_user }}
+      ansible.builtin.command:
+        argv:
+          - loginctl
+          - enable-linger
+          - "{{ cx_container_runtime_user }}"

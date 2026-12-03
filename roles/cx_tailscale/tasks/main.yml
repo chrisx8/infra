@@ -61,15 +61,25 @@
     enabled: true
     state: started
 
+- name: Build Tailscale up command
+  ansible.builtin.set_fact:
+    # noqa: var-naming[no-role-prefix]
+    _tailscale_up_args: >-
+      {%- set base_args = ["tailscale", "up"] -%}
+      {%- if cx_tailscale_auth_key is defined -%}
+      {%- set _ = base_args.append("--auth-key=" + cx_tailscale_auth_key) -%}
+      {%- endif -%}
+      {{ base_args + cx_tailscale_args }}
+
 - name: Bring up Tailscale
   changed_when: true
   ansible.builtin.command:
-    cmd: tailscale up
-      {% if cx_tailscale_auth_key is defined %}--auth-key={{ cx_tailscale_auth_key }}{% endif %}
-      {{ cx_tailscale_args | map('quote') | join(' ') }}
+    argv: "{{ _tailscale_up_args }}"
 
 - name: Configure Tailscale Peer Relay
   changed_when: true
   ansible.builtin.command:
-    cmd: tailscale set
-      --relay-server-port={{ cx_tailscale_relay_server_port | default('') }}
+    argv:
+      - tailscale
+      - set
+      - --relay-server-port={{ cx_tailscale_relay_server_port | default('') }}

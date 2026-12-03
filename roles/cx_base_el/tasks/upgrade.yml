@@ -15,4 +15,7 @@
   changed_when: _reboot_check.rc == 1
   failed_when: _reboot_check.rc not in (0, 1)
   register: _reboot_check # noqa: var-naming[no-role-prefix]
-  ansible.builtin.command: needs-restarting -r
+  ansible.builtin.command:
+    argv:
+      - needs-restarting
+      - -r
