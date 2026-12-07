@@ -19,7 +19,7 @@ Install the following packages:
 Install repo dependencies, including Ansible, Ansible collections, `ansible-lint`, pre-commit hooks, and other Python packages:
 
 ```bash
-source ./activate -u
+./bootstrap.sh
 ```
 
 After bootstrapping, set up the [direnv shell hook](https://direnv.net/docs/hook.html) and open a new terminal session
@@ -29,29 +29,23 @@ with the hook enabled. Allow the `.envrc` to automatically activate the virtuale
 direnv allow
 ```
 
-To manually activate the virtualenv:
-
-```bash
-source ./activate
-```
-
 ### Update environment
 
 Re-running the repo setup will update Python packages and Ansible collections:
 
 ```bash
-source ./activate -u
+./bootstrap.sh
 ```
 
 ### Inventory
 
 Ansible inventory lives in a separate repo, [chrisx8/infra-inventory](https://github.com/chrisx8/infra-inventory).
-`source ./activate -u` clones it into `inventory/` on first run, and pulls it on subsequent runs. The `inventory/`
+`./bootstrap.sh` clones it into `inventory/` on first run, and pulls it on subsequent runs. The `inventory/`
 directory is `.gitignore`d in this repo.
 
 ### Run playbooks
 
-Activate the virtualenv first, then run a playbook from `plays/`:
+From the repo root, run a playbook from `plays/`:
 
 ```bash
 ansible-playbook plays/<playbook>.yml

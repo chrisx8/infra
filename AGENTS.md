@@ -2,17 +2,9 @@
 
 ## Setup
 
-Always activate the virtual env before running any Ansible or lint commands:
-
-```bash
-source ./activate        # activate existing virtual env
-source ./activate -u     # bootstrap or update (Python pkgs, Ansible collections, pre-commit hooks, clones/pulls inventory repo)
-```
-
-`activate` also exports `ANSIBLE_CONFIG` pointing at this repo's `ansible.cfg`.
-
-After bootstrapping, open a new terminal session with the direnv hook enabled and run `direnv allow` from the repo root.
-Run `direnv allow` again after changes to `.envrc`. direnv sources `./activate` automatically when entering the repo.
+- Run `./bootstrap.sh` to set up or update Python packages, Ansible collections, hooks, and inventory.
+- Run `direnv allow` from the repo root after setup and after changes to `.envrc`.
+- Direnv activates the virtualenv and exports `ANSIBLE_CONFIG` pointing at this repo's `ansible.cfg`.
 
 `inventory/` is a separate `.gitignore`d repo (`chrisx8/infra-inventory`). Inventory changes go there.
 

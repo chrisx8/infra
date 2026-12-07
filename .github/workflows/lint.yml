@@ -30,8 +30,7 @@ jobs:
             | tar -xz -C "${RUNNER_TEMP}" actionlint
           echo "${RUNNER_TEMP}" >> "${GITHUB_PATH}"
       - name: Set up Python virtualenv
-        run: |
-          source ./activate -u
+        run: ./bootstrap.sh
       - name: Run lint checks
         uses: j178/prek-action@v3.1.2
         env:
