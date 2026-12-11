@@ -1,0 +1,11 @@
+---
+- name: Verify Tailscale policy requirements
+  ansible.builtin.import_tasks: verify.yml
+
+- name: Configure Tailscale policy
+  when: cx_tailscale_policy_config | length > 0
+  tailscale_policy:
+    tailnet: "{{ cx_tailscale_policy_tailnet }}"
+    client_id: "{{ cx_tailscale_policy_client_id }}"
+    client_secret: "{{ cx_tailscale_policy_client_secret }}"
+    policy: "{{ cx_tailscale_policy_config }}"

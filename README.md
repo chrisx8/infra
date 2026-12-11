@@ -56,6 +56,7 @@ ansible-playbook plays/<playbook>.yml
 | `deploy_os.yml`             | Base OS config for EL and Proxmox VE hosts                                   |
 | `deploy_host_<service>.yml` | Deploy host-level service (admin, container_runtime, k3s, pihole, tailscale) |
 | `deploy_network.yml`        | Configure network devices (FortiGate)                                        |
+| `deploy_saas.yml`           | Configure Tailscale policy                                                   |
 | `deploy_app.yml`            | Deploy Kubernetes apps                                                       |
 | `decom_app.yml`             | Remove Kubernetes apps                                                       |
 | `upgrade_os.yml`            | OS package upgrades                                                          |

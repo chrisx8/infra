@@ -1,4 +1,5 @@
 .ansible/
 .venv/
+__pycache__/
 inventory/
 uv.lock

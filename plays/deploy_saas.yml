@@ -1,0 +1,8 @@
+---
+- name: Configure Tailscale policy
+  hosts: cx_tailscale_policy
+  connection: local
+  vars:
+    ansible_python_interpreter: "{{ ansible_playbook_python }}"
+  roles:
+    - cx_tailscale_policy
