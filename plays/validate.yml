@@ -91,3 +91,12 @@
       ansible.builtin.import_role:
         name: cx_fortigate
         tasks_from: verify.yml
+
+- name: Validate Tailscale policies
+  hosts: cx_tailscale_policy
+  connection: local
+  tasks:
+    - name: Verify cx_tailscale_policy role inputs
+      ansible.builtin.import_role:
+        name: cx_tailscale_policy
+        tasks_from: verify.yml

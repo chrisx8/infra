@@ -1,0 +1,6 @@
+---
+- name: Configure Tailscale policy
+  hosts: cx_tailscale_policy
+  connection: local
+  roles:
+    - cx_tailscale_policy

@@ -1,0 +1,8 @@
+---
+- name: Verify Tailscale policy inputs
+  ansible.builtin.assert:
+    that:
+      - cx_tailscale_policy_config is mapping
+      - cx_tailscale_policy_tailnet is string
+      - cx_tailscale_policy_tailnet | length > 0
+      - query('ansible.builtin.varnames', '^cx_tailscale_policy_client_(id|secret)$') | length == 2
