@@ -11,6 +11,7 @@
   delegate_to: localhost
   block:
     - name: Create k8s namespace
+      throttle: 1
       when: cx_k8s_app_state == 'present'
       kubernetes.core.k8s:
         context: "{{ cx_k8s_app_k8s_context }}"
