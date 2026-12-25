@@ -32,7 +32,7 @@ jobs:
       - name: Set up Python virtualenv
         run: ./bootstrap.sh
       - name: Run lint checks
-        uses: j178/prek-action@v3.1.2
+        uses: j178/prek-action@v3.1.3
         env:
           SKIP: validate
         with:
